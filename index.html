@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <title>ConnectHub</title>
+
+  <style>
+    body {
+      font-family: sans-serif;
+      max-width: 700px;
+      margin: 2rem auto;
+    }
+
+    #lista {
+      list-style: none;
+      padding: 0;
+    }
+
+    #lista li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.75rem 1rem;
+      margin-bottom: 0.5rem;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+    }
+
+    .info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .categoria {
+      font-size: 0.75rem;
+      color: #888;
+    }
+
+    .estrela {
+      font-size: 1.5rem;
+      cursor: pointer;
+      background: none;
+      border: none;
+      line-height: 1;
+    }
+
+    .estrela.favoritado {
+      color: gold;
+    }
+
+    .estrela.favoritado::before {
+      content: "★";
+    }
+
+    .estrela:not(.favoritado) {
+      color: #ccc;
+    }
+
+    .estrela:not(.favoritado)::before {
+      content: "☆";
+    }
+
+    #erro {
+      color: red;
+      margin-bottom: 1rem;
+    }
+    .container{
+        width: 700px;
+        margin: auto;
+        padding: 20px;
+    }
+
+    form{
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    input,
+    select,
+    button{
+        padding: 10px;
+    }
+    .info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    cursor: pointer;
+    }
+
+    .categoria {
+    font-size: 12px;
+    opacity: 0.7;
+    }
+
+    .telefone,
+    .email {
+    font-size: 14px;
+    }
+  </style>
+  
+</head>
+
+<body>
+  <h1>📋 ConnectHub</h1>
+
+    <form id="formContato">
+
+    <input type="text" id="nome" placeholder="Nome" required />
+
+    <input type="text" id="telefone" placeholder="Telefone" required />
+
+    <input type="email" id="email" placeholder="E-mail" />
+
+    <select id="categoria">
+        <option value="amigo">Amigo</option>
+        <option value="trabalho">Trabalho</option>
+        <option value="familia">Família</option>
+        <option value="outro">Outro</option>
+    </select>
+
+    <label>
+        <input type="checkbox" id="favoritado" />
+        Favoritado
+    </label>
+
+    <button type="submit">
+        Salvar Contato
+    </button>
+
+    </form>
+
+    <p id="erro"></p>
+
+    <ul id="lista"></ul>
+
+  <script src="contatos.js"></script>
+</body>
+</html>
